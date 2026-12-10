@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+
+# Secrets
+.env
+*.p8
+.streamlit/secrets.toml
+
+# dbt
+target/
+logs/
+dbt_packages/
