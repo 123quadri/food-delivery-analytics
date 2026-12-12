@@ -25,7 +25,6 @@ dbt-core-experimental-parser==2.0.15
 dbt-extractor==0.6.0
 dbt-protos==1.0.615
 dbt-snowflake==1.12.6
-dbt-state==2.70.1
 deepdiff==8.6.2
 exceptiongroup==1.3.2
 filelock==3.32.7
