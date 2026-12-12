@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: One row per order. Money in euros, times in Berlin time.
+    columns:
+      - name: order_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: restaurant_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_restaurants')
+                field: restaurant_id
+      - name: total_paid_eur
+        description: Amount + delivery fee + tip. 0 for cancelled orders.
+        data_tests:
+          - not_null
+      - name: delivery_minutes
+        description: Minutes from order to delivery. NULL for cancelled orders.
+
+  - name: dim_restaurants
+    description: One row per restaurant, with order stats.
+    columns:
+      - name: restaurant_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_customers
+    description: One row per customer, with lifetime stats.
+    columns:
+      - name: customer_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: city
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Berlin', 'Hamburg', 'Frankfurt', 'Munich', 'Cologne', 'Unknown']
