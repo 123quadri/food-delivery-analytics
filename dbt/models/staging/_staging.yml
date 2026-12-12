@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_restaurants
+    description: One row per restaurant, with cleaned city and cuisine names.
+    columns:
+      - name: restaurant_id
+        data_tests:
+          - unique
+          - not_null
+      - name: city
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Berlin', 'Hamburg', 'Frankfurt', 'Munich', 'Cologne']
+
+  - name: stg_customers
+    description: One row per customer, duplicates removed, emails lower-cased.
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: email
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_orders
+    description: One row per real order. Test orders and duplicates removed, money in euros, times in Berlin time.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'cancelled']
+      - name: restaurant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_restaurants')
+                field: restaurant_id
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id

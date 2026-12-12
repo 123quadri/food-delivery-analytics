@@ -20,7 +20,7 @@ dacite==1.9.3
 daff==1.4.2
 dbt-adapters==1.25.0
 dbt-common==1.39.0
-dbt-core==1.13.0b1
+dbt-core==1.12.8
 dbt-core-experimental-parser==2.0.15
 dbt-extractor==0.6.0
 dbt-protos==1.0.615

@@ -1,0 +1,13 @@
+food_delivery:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: RXNEYFV-JZ27496
+      user: SMQUADRI
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: TRANSFORMER
+      warehouse: FOOD_WH
+      database: FOOD_DELIVERY
+      schema: DEV
+      threads: 4
